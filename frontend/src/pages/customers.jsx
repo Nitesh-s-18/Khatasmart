@@ -1,5 +1,5 @@
 function Customers()
 {
-    return <div>This is Customers</div>
+    return <div>Welcome to Customers</div>
 }
 export default Customers

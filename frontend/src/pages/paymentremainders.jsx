@@ -1,5 +1,5 @@
 function Remainders()
 {
-    return <div>This is paymentremainders</div>
+    return <div>Welcome to Payment Remainders</div>
 }
 export default Remainders

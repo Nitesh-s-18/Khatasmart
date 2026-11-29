@@ -1,5 +1,5 @@
 function Finance()
 {
-    return <div>This is Financialreports</div>
+    return <div>Welcome to Financial Reports</div>
 }
 export default Finance

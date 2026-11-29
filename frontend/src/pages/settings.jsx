@@ -1,5 +1,5 @@
 function Settings()
 {
-    return <div>This is Settings</div>
+    return <div>Welcome to Settings</div>
 }
 export default Settings

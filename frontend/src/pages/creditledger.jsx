@@ -1,5 +1,5 @@
 function CreditLedger()
 {
-    return <div>This is Creditledger</div>
+    return <div>Welcome to Credit Ledger</div>
 }
 export default CreditLedger
