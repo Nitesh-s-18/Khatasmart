@@ -3,6 +3,7 @@ import image from '../assets/logo.png'
 import logo from '../assets/image.png'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
+import API from '../components/api'
 function Login()
 {
     const navigate=useNavigate()
@@ -17,24 +18,26 @@ function Login()
             [e.target.name] : e.target.value
         })
     }
-    const formsubmit=(event)=>
+    const formsubmit=async(e)=>
+  {
+    e.preventDefault()
+   try{
+    const response = await API.post("/api/users/login", logindata)
+    if(response.data.success === true)
     {
-        
-        event.preventDefault()
-        if(registerdata.email===logindata.email && registerdata.password===logindata.password)
-        {
-            console.log(logindata)
-            toast.success("Login Successfull!")  
-            setTimeout(()=>{         
-            navigate("/dashboard",{state:logindata})},1000)
-        }
-        else{
-            toast.error("Invalid Credentials!")
-        }        
-        
-        
-
+      toast.success("Login successful")
+      navigate("/dashboard",{
+        state:response.data.userdata
+      })
     }
+
+   }
+   catch(error)
+{
+    toast.error(error.response?.data?.message || "Login failed")
+    console.log(error)
+}
+  }
 
    return(
     <> 

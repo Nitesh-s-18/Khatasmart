@@ -4,37 +4,42 @@ import { resgisterschema } from "../components/formschema/registerschema";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import logo from '../assets/image.png'
+import API from "../components/api"
 
 function Register() {
     const navigate=useNavigate()
     const {register,handleSubmit,formState:{errors}}=useForm({resolver:zodResolver(resgisterschema)})
-    function onsubmit1(data){
-        console.log(data)
-        if(data.password===data.confirmpassword)
-            {
-                toast.success("Registration successful")
-                setTimeout(()=>{
-                navigate("/login",{
-                state:data
-             })},1000)
-    }
-    else
-        toast.error("Password & Confirm Password doesnt match")
-        
-    }
+    const onSubmit1= async (data) =>{
+    try{
+        const response=await API.post("/api/users/register",data)
+        if(response.data.success === true)
+        { 
+            toast.success("Registration successful")
+            navigate("/login",
+                {
+                    state:data
+                }
+            )
+        }
+    }   catch(error)
+    {
+        toast.error(error.response?.data?.message || "Registration failed")
+        console.log(error)
+    }    
+}
     return (  
         <>
          <div className=" flex  justify-center items-center bg-gradient-to-r from-blue-100 to-purple-300">
          <div className='mt-25 w max-w-sm  rounded-md border border-gray-400 bg-white  shadow-lime-50  px-4 py-6 ' >
-        <form className="form" onSubmit={handleSubmit(onsubmit1)}>
+        <form className="form" onSubmit={handleSubmit(onSubmit1)}>
              <img src={logo}  className="mx-auto mb-3 h-auto w-56 max-w-full object-contain"/>
             <h1 className=' text-center font-bold text-2xl mt-3'>REGISTER PAGE</h1>
         Name: <input type="text" placeholder="Enter your name" className='block w-full rounded-md border border-gray-300 px-3 py-2 text-center text-sm' {...register("name")}/>
         <p> {errors.name?.message}</p>
-        Email: <input type="email" placeholder="Enter your mail" className='block w-full rounded-md border border-gray-300 px-3 py-2 text-center text-sm'  {...register("email")}a/>
+        Email: <input type="email" placeholder="Enter your mail" className='block w-full rounded-md border border-gray-300 px-3 py-2 text-center text-sm'  {...register("email")}/>
         <p> {errors.email?.message}</p>       
-        Mobile Number: <input type="number" placeholder="Enter your Age" className='block w-full rounded-md border border-gray-300 px-3 py-2 text-center text-sm'  {...register("mb")}/>
-        <p> {errors.mb?.message}</p>
+        Mobile Number: <input type="number" placeholder="Enter your mobile number" className='block w-full rounded-md border border-gray-300 px-3 py-2 text-center text-sm'  {...register("mobile")}/>
+        <p> {errors.mobile?.message}</p>
         Shop Name:<input type="text" placeholder="Enter Shop Name" className="block border w-full rounded-md border-gray-300 px-3 py-2 text-center text-sm" {...register("shopname")}/>
         <p>{errors.shopname?.message}</p>
         
