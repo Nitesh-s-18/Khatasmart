@@ -7,14 +7,19 @@ function Dashboard() {
         const getdata=async()=>
         {
             try{
-                const response=await API.get("/api/users/dashboard")
+                const token = localStorage.getItem("token");
+                const response=await API.get("/api/users/getusers",{
+                    headers:{
+                        Authorization: `Bearer ${token}`
+                    }
+                })
                 if(response.data.success===true)
                     {
                         setUserdata(response.data.data)
                     }
                     else
                     {
-                        console.log("THE DATABASE IS EMPTY")
+                        console.log("FAILED TO FETCH")
                     }
                                    
             }
@@ -29,7 +34,7 @@ function Dashboard() {
     return (  
         <>
             <h1>Welcome to the Dashboard</h1>
-            <table className="table-auto border-collapse border border-gray-400">
+            <table> 
                 <thead>
                     <th>S.no</th>
                     <th>Customer Name</th>

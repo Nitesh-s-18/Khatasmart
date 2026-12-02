@@ -4,31 +4,34 @@ const userSchema=new mongoose.Schema({
     {
         type: String,
         required: true,
-        minlength:[3,"Name should be at least 3 characters"]
+        minlength:[3,"Name should be at least 3 characters"],
+        trim:true
     },
     email:
     {
         type: String,
         required: true,
-        unique: true
-
+        unique: true,
+        trim:true
     },
     mobile:
     {
         type: Number,
         required: true,
-        min:[10,"Mobile number should be 10 digits"]
+        min:[10,"Mobile number should be 10 digits"],
+        trim:true
     },
     shopname:
     {
         type: String,
         required: true,
-        minlength:[3,"Shop name should be at least 3 characters"]
+        minlength:[3,"Shop name should be at least 3 characters"],
+        trim:true
     },
     shopCategory:
     {
         type: String,
-        required: true
+        required: true,
     },
     password:
     {
