@@ -12,6 +12,8 @@ import './App.css'
 import Register from './pages/register'
 import Layout from './pages/layout'
 import { ToastContainer } from 'react-toastify'
+import Admindashboard from './pages/Admin/admindashboard'
+import Details from './pages/Admin/userdetails.jsx'
 function App()
 {
   return (
@@ -30,6 +32,8 @@ function App()
       <Route path="/rag" element={<Rag />}/>
       <Route path="/settings" element={<Settings />}/>
       </Route>
+      <Route path="/admin" element={<Admindashboard/>}/>
+      <Route path="/admin/userdetails" element={<Details/>}/>
      
       
      </Routes>

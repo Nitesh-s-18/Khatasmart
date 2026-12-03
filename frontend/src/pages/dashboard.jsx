@@ -1,61 +1,41 @@
-import { useEffect, useState } from "react";
-import API from "../components/api";
+import { useEffect } from "react"
+import { useState } from "react"
+import API from "../components/api"
 
-function Dashboard() {
-    const[userdata,setUserdata]=useState([])
-    useEffect(()=>{
-        const getdata=async()=>
-        {
+function Dashboard()
+{
+    const[user,setUser]=useState("")
+    useEffect(()=>
+    {
+        const getUser=async()=>{
             try{
-                const token = localStorage.getItem("token");
-                const response=await API.get("/api/users/getusers",{
-                    headers:{
-                        Authorization: `Bearer ${token}`
-                    }
+            const token=localStorage.getItem("token")
+            const response=await API.get("/api/users/getuserbyid",
+                {
+                    headers:{Authorization:`Bearer ${token}`}
                 })
                 if(response.data.success===true)
-                    {
-                        setUserdata(response.data.data)
-                    }
-                    else
-                    {
-                        console.log("FAILED TO FETCH")
-                    }
-                                   
+                {
+                    setUser(response.data.data)
+                }
             }
-            catch(error)
-            {
-                console.log(error)
-            }
-    }
-    getdata()
-},[])
+        
+        catch(err)
+        {
+            console.error(err)
 
-    return (  
+        }
+        }
+        getUser()
+    },[])
+    return (
         <>
-            <h1>Welcome to the Dashboard</h1>
-            <table> 
-                <thead>
-                    <th>S.no</th>
-                    <th>Customer Name</th>
-                    <th>Email</th>
-                    <th>Mobile Number</th>
-                </thead>
-                <tbody>
-                    {
-                        userdata.map((user,index)=>
-                        (
-                            <tr key={user._id}>
-                                <td>{index + 1}</td>
-                                <td>{user.name}</td>
-                                <td>{user.email}</td>
-                                <td>{user.mobile}</td>
-                            </tr>
-                        ))
-                    }
-                </tbody>
-            </table>
+        <h1>My Dashboard</h1>
+        <h2> Welcome,{user.name}</h2>
+        <h2> UserID,{user._id}</h2>
+        <h2> Name,{user.name} </h2>
+        <h2>Email,{user.email}</h2>
         </>
     )
 }
-export default Dashboard;
+export default Dashboard

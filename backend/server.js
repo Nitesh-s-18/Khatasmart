@@ -3,12 +3,17 @@ const cors = require("cors");
 const app=express()
 const connectDB = require("./config/db")
 const dotenv=require("dotenv")
+const errormiddleware=require("./middleware/errormiddleware")
 dotenv.config()
 connectDB()
 app.use(cors())
 app.use(express.json())
 const userRoutes=require("./routes/userroutes")
+const authRoutes=require("./routes/authroutes")
 app.use("/api/users",userRoutes)
+app.use("/api/auth",authRoutes)
+app.use(errormiddleware)
+
 app.get("/api/get",(req,res)=>{
     res.status(200).json({
         success:true,message:"connection success"

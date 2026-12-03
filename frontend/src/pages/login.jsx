@@ -3,6 +3,7 @@ import image from '../assets/logo.png'
 import logo from '../assets/image.png'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
+import { jwtDecode } from 'jwt-decode';
 import API from '../components/api'
 function Login()
 {
@@ -22,14 +23,27 @@ function Login()
   {
     e.preventDefault()
    try{
-    const response = await API.post("/api/users/login", logindata)
+    const response = await API.post("/api/auth/login", logindata)
     if(response.data.success === true)
     {
       localStorage.setItem("token", response.data.token)
+      const decode=jwtDecode(response.data.token)
+      console.log(decode)
+      if(decode.role==="admin")
+      {
+      toast.success("Login successful")
+      navigate("/admin/userdetails",{
+        state:response.data.userdata
+
+      })
+    }
+    else
+    {
       toast.success("Login successful")
       navigate("/dashboard",{
         state:response.data.userdata
       })
+    }
     }
 
    }
