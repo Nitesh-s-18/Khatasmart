@@ -57,9 +57,9 @@ function Login()
    return(
     <> 
     
-     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 px-4">
+     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-red-800 to-blue-950 px-4 ">
 
-            <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white px-6 py-8 shadow-xl"> 
+            <div className="w-full max-w-md rounded-2xl border shadow-gray-500  border-gray-200 bg-white px-6 py-8 shadow-xl"> 
     <form className="flex flex-col gap-5" onSubmit={formsubmit}>
         <img src={logo}  className="mx-auto mb-3 h-auto w-56 max-w-full object-contain"/>
         <h1 className="text-center text-3xl font-bold text-indigo-900" > LOGIN PAGE </h1>

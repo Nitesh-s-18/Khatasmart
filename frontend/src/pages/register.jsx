@@ -29,8 +29,8 @@ function Register() {
 }
     return (  
         <>
-         <div className=" flex  justify-center items-center bg-gradient-to-r from-blue-100 to-purple-300">
-         <div className='mt-25 w max-w-sm  rounded-md border border-gray-400 bg-white  shadow-lime-50  px-4 py-6 ' >
+         <div className=" flex  justify-center items-center  bg-gradient-to-r from-blue-100 to-purple-300 shadow-2xl p-0">
+         <div className='mt-20  mb-5 w-80 mx-auto rounded-md border border-gray-300 bg-white  shadow-lime-50  px-4 py-6 ' >
         <form className="form" onSubmit={handleSubmit(onSubmit1)}>
              <img src={logo}  className="mx-auto mb-3 h-auto w-56 max-w-full object-contain"/>
             <h1 className=' text-center font-bold text-2xl mt-3'>REGISTER PAGE</h1>
