@@ -1,7 +1,7 @@
 const User = require("../models/user")
 const bcrypt = require("bcrypt")
 const jwt = require("jsonwebtoken")
-const registerUser = async(req, res) =>{
+const registerUser = async(req, res, next) =>{
     try{
         const { name, email,mobile, shopname, shopCategory, password, confirmpassword} = req.body;
 
@@ -14,7 +14,7 @@ const registerUser = async(req, res) =>{
 // }
         //    console.log("before existing user check")
 
-            const existinguser= await User.findOne({email})
+                const existinguser= await User.findOne({email})
 
             if(existinguser)
             {
