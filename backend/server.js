@@ -7,7 +7,7 @@ const connectDB = require("./config/db")
 const dotenv=require("dotenv")
 dotenv.config()
 connectDB()
-const allowedorigins=["http://localhost:5173"]
+const allowedorigins=["http://localhost:5173","https://khatasmart.vercel.app"]
 const corsOptions={
     origin:function(origin,callback)
     {
